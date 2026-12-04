@@ -1,0 +1,369 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CUSTOMIZE: Change the page title below to match your Business / Cafe / Portfolio name -->
+  <title>The Warm Crumb — Artisanal Cafe & Bakery</title>
+
+  <!-- Google Fonts: Playfair Display for warm editorial headings & Inter for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons for crisp UI, WhatsApp, and Social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Configuration for Warm Bakery Color Palette & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F9F4EC',
+              200: '#F2E7D5',
+            },
+            espresso: {
+              800: '#3C2A21',
+              900: '#261A14',
+            },
+            terracotta: {
+              500: '#C86D51',
+              600: '#B0583D',
+            },
+            sage: {
+              600: '#4A6B5D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- =====================================================================
+       CONFIGURATION BANNER NOTE FOR USER:
+       To customize your WhatsApp number across the entire site, scroll down 
+       to the <script> tag at the bottom and update `WHATSAPP_NUMBER`.
+  ====================================================================== -->
+
+  <!-- 1. STICKY RESPONSIVE NAVIGATION BAR -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Name (CUSTOMIZE HERE) -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl bg-espresso-800 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-terracotta-500 transition-colors">
+            <i class="fa-solid fa-mug-hot text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900 block leading-none">
+              The Warm Crumb
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-terracotta-600 font-semibold">
+              Cafe &amp; Bakehouse
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-medium text-espresso-800 hover:text-terracotta-600 transition-colors">Home</a>
+          <a href="#menu" class="text-sm font-medium text-espresso-800 hover:text-terracotta-600 transition-colors">Menu &amp; Services</a>
+          <a href="#gallery" class="text-sm font-medium text-espresso-800 hover:text-terracotta-600 transition-colors">Photo Gallery</a>
+          <a href="#contact" class="text-sm font-medium text-espresso-800 hover:text-terracotta-600 transition-colors">Contact &amp; Map</a>
+        </nav>
+
+        <!-- Desktop Primary CTA & Mobile Hamburger Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openWhatsApp('Hi! I would like to place an order / inquire about your menu.')"
+            class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Order on WhatsApp</span>
+          </button>
+
+          <!-- Mobile Menu Toggle Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu"
+            class="md:hidden p-3 rounded-xl bg-cream-100 text-espresso-900 hover:bg-cream-200 transition-colors">
+            <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-900 hover:bg-cream-100">Home</a>
+      <a href="#menu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-900 hover:bg-cream-100">Menu &amp; Services</a>
+      <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-900 hover:bg-cream-100">Photo Gallery</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-900 hover:bg-cream-100">Contact &amp; Location</a>
+      <div class="pt-2">
+        <button onclick="openWhatsApp('Hi! I would like to place an order.')"
+          class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-3.5 rounded-xl shadow-sm">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Chat / Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HOME / HERO SECTION -->
+    <section id="home" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl overflow-hidden bg-espresso-900 shadow-2xl">
+          <!-- Hero Background Image with Fallback -->
+          <img
+            src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1600&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/1600x900/3C2A21/FDFBF7?text=Artisanal+Cafe+%26+Bakery';"
+            alt="Freshly baked croissants and coffee on a rustic wooden table"
+            class="absolute inset-0 w-full h-full object-cover opacity-55 scale-105"
+          />
+          <!-- Gradient Overlay for High Text Contrast -->
+          <div class="absolute inset-0 bg-gradient-to-r from-espresso-900/95 via-espresso-900/75 to-espresso-900/30"></div>
+
+          <!-- Hero Content Container -->
+          <div class="relative z-10 px-6 py-16 sm:px-12 sm:py-24 lg:px-16 lg:py-28 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-50/15 backdrop-blur-md border border-cream-50/20 text-cream-100 text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+              <span>Freshly Baked Every Morning • 100% Eggless Options Available</span>
+            </div>
+
+            <!-- CUSTOMIZE: Headline & Tagline -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cream-50 leading-tight mb-6">
+              Handcrafted Sourdough, Artisan Coffee &amp; Sweet Moments.
+            </h1>
+
+            <p class="text-cream-200 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+              Step into a cozy corner where single-origin roasts meet slow-fermented pastries. Dine in with warm hospitality or order fresh bakes straight to your doorstep.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="#menu"
+                class="inline-flex items-center justify-center gap-2 bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 text-center">
+                <span>Explore Our Menu</span>
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </a>
+
+              <button onclick="openWhatsApp('Hello! I visited your website and would like to order / book a table.')"
+                class="inline-flex items-center justify-center gap-2.5 bg-cream-50 hover:bg-cream-100 text-espresso-900 font-semibold px-7 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5">
+                <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i>
+                <span>Order via WhatsApp</span>
+              </button>
+            </div>
+
+            <!-- Quick Trust Highlights -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-cream-50/15 max-w-lg">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">4.9★</p>
+                <p class="text-xs sm:text-sm text-cream-200">Google Rating</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">100%</p>
+                <p class="text-xs sm:text-sm text-cream-200">Pure Butter &amp; Grain</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-cream-50">30m</p>
+                <p class="text-xs sm:text-sm text-cream-200">Express Delivery</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU / SERVICES SECTION WITH CATEGORY FILTERING -->
+    <section id="menu" class="py-16 sm:py-24 bg-cream-100/70 border-y border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Curated Offerings</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2 mb-4">
+            Our Signature Menu
+          </h2>
+          <p class="text-espresso-800/80 text-sm sm:text-base">
+            Filter by category below and tap <span class="font-semibold text-emerald-700">"Order"</span> on any item to send a pre-filled order directly to our WhatsApp.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="menu-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+          <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-espresso-900 text-cream-50 shadow-sm">
+            All Items
+          </button>
+          <button data-category="cakes" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200">
+            Cakes &amp; Pastries
+          </button>
+          <button data-category="savories" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200">
+            Snacks &amp; Savories
+          </button>
+          <button data-category="beverages" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-50 text-espresso-800 hover:bg-cream-200 border border-cream-200">
+            Artisan Beverages
+          </button>
+        </div>
+
+        <!-- Menu Cards Grid (Populated dynamically via JavaScript for easy customization) -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Cards injected by renderMenu() -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. PHOTO GALLERY SECTION WITH INTERACTIVE LIGHTBOX -->
+    <section id="gallery" class="py-16 sm:py-24 bg-cream-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Visual Glimpse</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+              Inside Our Kitchen &amp; Cafe
+            </h2>
+          </div>
+          <p class="text-sm text-espresso-800/75 max-w-md">
+            Tap any photo to inspect our daily bakes, cozy seating corners, and custom celebration cakes in full screen.
+          </p>
+        </div>
+
+        <!-- Responsive Photo Grid -->
+        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Gallery items injected by renderGallery() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT, HOURS, WHATSAPP & GOOGLE MAP SECTION -->
+    <section id="contact" class="py-16 sm:py-24 bg-cream-100 border-t border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">Visit Us Today</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2 mb-4">
+            Find Us &amp; Get in Touch
+          </h2>
+          <p class="text-espresso-800/80 text-sm sm:text-base">
+            Drop by for a warm cup of coffee or message us on WhatsApp for custom cake inquiries and table reservations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Contact Info Card (Left 5 Columns) -->
+          <div class="lg:col-span-5 bg-cream-50 rounded-3xl p-6 sm:p-8 shadow-sm border border-cream-200 flex flex-col justify-between space-y-8">
+            <div class="space-y-6">
+              <!-- Address (CUSTOMIZE HERE) -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-location-dot text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-espresso-900">Cafe Address</h3>
+                  <p class="text-sm text-espresso-800/80 mt-1 leading-relaxed">
+                    Shop 14, Heritage Arcade, Mall Road,<br />
+                    Almora, Uttarakhand 263601, India
+                  </p>
+                </div>
+              </div>
+
+              <!-- Opening Hours (CUSTOMIZE HERE) -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-clock text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-espresso-900">Opening Hours</h3>
+                  <p class="text-sm text-espresso-800/80 mt-1">Mon – Fri: 8:30 AM – 9:30 PM</p>
+                  <p class="text-sm text-espresso-800/80">Sat – Sun: 8:00 AM – 10:30 PM</p>
+                </div>
+              </div>
+
+              <!-- Phone & Email (CUSTOMIZE HERE) -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-500/10 text-terracotta-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <i class="fa-solid fa-phone text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-espresso-900">Direct Contact</h3>
+                  <p class="text-sm text-espresso-800/80 mt-1">
+                    Phone: <a href="tel:+919876543210" class="font-semibold hover:text-terracotta-600">+91 98765 43210</a>
+                  </p>
+                  <p class="text-sm text-espresso-800/80">
+                    Email: <a href="mailto:hello@thewarmcrumb.in" class="hover:text-terracotta-600">hello@thewarmcrumb.in</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline WhatsApp CTA Box -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+              <p class="text-sm font-semibold text-emerald-950 mb-1">Need a quick response?</p>
+              <p class="text-xs text-emerald-800 mb-4">Message us directly on WhatsApp for menu availability, custom cake orders, or directions.</p>
+              <button onclick="openWhatsApp('Hi The Warm Crumb! I have a question regarding your cafe/menu.')"
+                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 px-5 rounded-xl shadow-sm transition-all active:scale-95">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Start WhatsApp Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Google Map Embed (Right 7 Columns) -->
+          <div class="lg:col-span-7 rounded-3xl overflow-hidden shadow-sm border border-cream-200 min-h-[360px] sm:min-h-[440px] bg-cream-200 relative">
+            <!-- CUSTOMIZE: Replace the `src` URL below with your own Google Maps Embed iframe URL -->
+            <iframe
+              title="Cafe Location on Google Maps"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27745.42162396985!2d79.6413712!3d29.5971019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a0b7328910d81f%3A0x9811d25dd87d8ed5!2sAlmora%2C%20Uttarakhand!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              class="w-full h-full border-0 min-h-[360px] sm:min-h-[440px]"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="bg-espresso-900 text-cream-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-cream-50/10">
+        
+        <!-- Footer Brand -->
+        <div class="text-center md:text-left">
+          <span class="font-serif text-2xl font-bold text-cream-50">The Warm Crumb</span>
+          <p class="text-xs text-cream-200/70 mt-1">Crafted with love, slow fermentation, and freshly roasted beans.</p>
+        </div>
+
+        <!-- Quick Footer Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-sm">
+          <a href="#home" class="hover:text-terracotta-500 transition-colors">Home</a>
+          <a href="#menu" class="hover:text-terracotta-500 transition-colors">Menu</a>
+          <a href="#gallery" class="hover:text-terracotta-500 transition-colors">Gallery</a>
+          <a href="#contact" class="hover:text-terracotta-500 transition-colors">Contact</a>
+        </div>
+
+        <!-- Social Media Icons (CUSTOMIZE LINKS) -->
+        <div class="flex items-center gap-3">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+            class="w-10 h-10 rounded-full bg-cream-50/10 hover:bg-terracotta-500 text-cream-50 flex items-center justify-center transition-colors">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+            class="w-10 h-10 rounded-full bg-cream-
